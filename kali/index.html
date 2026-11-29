@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kali op een oude laptop · freakyshits.org</title>
+    <meta
+      name="description"
+      content="Hoe ik een oude ASUS-laptop met een kapot scherm ombouwde tot mijn Kali Linux-machine."
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="terug" href="../">← Terug naar alle projecten</a>
+      <p class="prompt">freakserver:~$ cat kali.txt</p>
+      <h1>Kali op een oude laptop</h1>
+      <p class="intro">
+        Mijn oude ASUS-laptop deed het nog, maar Windows werkte er niet meer goed op en het scherm
+        is kapot. Er zit wel een goede SSD van 256 GB in. Nu is het mijn Kali-machine: bouwen doe ik
+        op mijn goede laptop, oefenen met beveiliging op deze.
+      </p>
+
+      <h2>Het idee</h2>
+      <p>
+        Kali Linux is een Linux (gebaseerd op Debian) met honderden tools om beveiliging te testen.
+        Ik gebruik het alleen op mijn eigen apparaten en mijn eigen netwerk. Omdat het scherm kapot
+        is, hangt de laptop met HDMI aan de tv.
+      </p>
+
+      <h2>Hoe ik het deed</h2>
+      <ol class="stappen">
+        <li>
+          <strong>Eerst Alpine.</strong> Alpine installeerde goed, maar internet lukte niet. De wifi
+          gaf <code>4WAY_HANDSHAKE_TIMEOUT</code> en de kabel <code>NO-CARRIER</code>. Mijn
+          iPhone-hotspot stond op 5 GHz, en de wifikaart kent alleen 2,4 GHz. Ik leerde zo wel
+          netwerkfouten lezen.
+        </li>
+        <li>
+          <strong>Over naar Kali.</strong> De installer met Rufus op een USB-stick gezet. Het
+          opstartmenu staat op het kapotte scherm, dus ik startte blind: Esc, pijltje omlaag, Enter.
+          In de installer werkte de wifi meteen.
+        </li>
+        <li>
+          <strong>Installeren.</strong> De hele SSD voor Kali, de USB-stick niet aangeraakt. Ik
+          herken de schijven aan hun grootte: 256 GB is de SSD, 30,8 GB de stick.
+        </li>
+        <li>
+          <strong>Repareren.</strong> De software-stap mislukte, dus het werd een minimale Kali. Via
+          de tekstconsole (Ctrl + Alt + F2) controleerde ik internet met <code>ping</code> en zette
+          ik de pakketbron in <code>/etc/apt/sources.list</code>.
+        </li>
+      </ol>
+
+      <h2>Wat ik ervan leerde</h2>
+      <ul class="leer">
+        <li>Een installer met Rufus op een USB-stick zetten, en vanaf de stick opstarten.</li>
+        <li>Schijven herkennen aan naam en grootte voordat je iets wist.</li>
+        <li>
+          Netwerkmeldingen lezen: een probleem met de sleutel is iets anders dan geen signaal op de
+          kabel.
+        </li>
+        <li>Een tekstconsole is altijd een uitweg als het bureaublad niet start.</li>
+        <li>Zonder pakketbron kan <code>apt</code> niets installeren.</li>
+      </ul>
+
+      <h2>Hoe ver ik ben</h2>
+      <div class="blok">
+        <p>
+          <strong>Kali staat op de SSD en internet werkt.</strong> Nu maak ik het bureaublad
+          compleet, zet ik de spraak uit (per ongeluk aangezet in het blinde menu) en zorg ik dat
+          alles op de tv komt.
+        </p>
+        <p>Daarna: inloggen via SSH vanaf mijn iPhone, en oefenen op mijn eigen netwerk.</p>
+      </div>
+
+      <footer>
+        © 2026 Silvano Rinaldi · Alle rechten voorbehouden. Bekijken mag, kopiëren of hergebruiken
+        alleen met mijn toestemming.
+      </footer>
+    </main>
+  </body>
+</html>
