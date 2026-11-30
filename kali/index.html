@@ -50,6 +50,17 @@
           de tekstconsole (Ctrl + Alt + F2) controleerde ik internet met <code>ping</code> en zette
           ik de pakketbron in <code>/etc/apt/sources.list</code>.
         </li>
+        <li>
+          <strong>Via mijn telefoon.</strong> De Kali-laptop hangt met een USB-kabel aan mijn
+          iPhone-hotspot, mijn Windows-laptop via de wifi van de hotspot. Ssh aangezet in Windows en
+          het adres van Kali gezocht met <code>arp -a</code>.
+        </li>
+        <li>
+          <strong>Het bureaublad.</strong> Het inlogscherm sprong steeds terug. In
+          <code>~/.xsession-errors</code> zag ik waarom: de Wayland-versie van Xfce werkt niet op
+          deze laptop. Die heb ik weggehaald, en met <code>xrandr</code> zette ik het kapotte
+          laptopscherm uit. Nu staat alles op de tv.
+        </li>
       </ol>
 
       <h2>Wat ik ervan leerde</h2>
@@ -62,6 +73,7 @@
         </li>
         <li>Een tekstconsole is altijd een uitweg als het bureaublad niet start.</li>
         <li>Zonder pakketbron kan <code>apt</code> niets installeren.</li>
+        <li>Een logbestand lezen in plaats van gokken: daar stond de oorzaak van de inloglus.</li>
         <li>
           Met SSH en <code>tmux</code> werk ik vanaf mijn telefoon, en plakken scheelt typfouten.
         </li>
@@ -70,12 +82,11 @@
       <h2>Hoe ver ik ben</h2>
       <div class="blok">
         <p>
-          <strong>Kali staat op de SSD, en ik bestuur de laptop vanaf mijn iPhone.</strong> Via SSH
-          in iSH plak ik commando's in plaats van ze over te typen. Lange klussen draaien in
-          <code>tmux</code>, zodat ze doorlopen als de verbinding wegvalt. Zo installeer ik nu het
-          bureaublad en de standaard tools.
+          <strong>Kali werkt, met het bureaublad op de tv.</strong> Alles loopt via het internet van
+          mijn iPhone: de Kali-laptop met een USB-kabel, mijn Windows-laptop via de hotspot. Vanaf
+          Windows log ik in met SSH en plak ik commando's in plaats van ze over te typen.
         </p>
-        <p>Daarna: alles op de tv, en oefenen op mijn eigen netwerk.</p>
+        <p>Volgende stap: oefenen, met OverTheWire Bandit en TryHackMe.</p>
       </div>
 
       <footer>
