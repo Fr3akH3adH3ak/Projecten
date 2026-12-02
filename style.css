@@ -1,5 +1,5 @@
 /* Gedeelde opmaak voor freakyshits.org: mijn huisstijl (neon), dezelfde als in mijn leerpakket.
-   Zwart, neon groen en rood. Letters: JetBrains Mono (koppen, code) en Atkinson Hyperlegible
+   Zwart, neon groen en rood. Rood alleen voor waarschuwingen; links groen, vette tekst wit. Letters: JetBrains Mono (koppen, code) en Atkinson Hyperlegible
    (lopende tekst, goed leesbaar, ook met dyslexie). */
 @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;700;800&display=swap');
 :root {
@@ -115,7 +115,7 @@ a.kaart:focus-visible {
 }
 .label {
   font: 13px var(--mono);
-  color: var(--rood);
+  color: #7fdc6a;
 }
 .blok {
   background: var(--vlak);
@@ -178,15 +178,16 @@ footer {
   font-size: 14px;
 }
 a {
-  color: var(--rood);
+  color: var(--groen);
+  text-underline-offset: 3px;
 }
 a:hover,
 a:focus-visible {
-  color: var(--groen);
+  color: var(--tekst);
 }
 strong,
 b {
-  color: var(--rood);
+  color: #ffffff;
 }
 .kaart h3 {
   color: var(--groen);
