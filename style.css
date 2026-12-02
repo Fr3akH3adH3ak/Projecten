@@ -1,11 +1,17 @@
-/* Gedeelde opmaak voor freakyshits.org */
+/* Gedeelde opmaak voor freakyshits.org: mijn huisstijl (neon), dezelfde als in mijn leerpakket.
+   Zwart, neon groen en rood. Letters: JetBrains Mono (koppen, code) en Atkinson Hyperlegible
+   (lopende tekst, goed leesbaar, ook met dyslexie). */
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;700;800&display=swap');
 :root {
-  --bg: #070b08;
-  --vlak: #0e1610;
-  --lijn: #1f3d27;
-  --tekst: #e2f3e6;
-  --zacht: #93ad9a;
-  --groen: #3dff7a;
+  color-scheme: dark;
+  --bg: #050805;
+  --vlak: #0b120b;
+  --lijn: #1d3a1d;
+  --tekst: #e6ffe0;
+  --zacht: #9fc79a;
+  --groen: #39ff14;
+  --rood: #ff3b5c;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 * {
   box-sizing: border-box;
@@ -15,7 +21,8 @@ body {
   background: var(--bg);
   color: var(--tekst);
   font:
-    17px/1.65 system-ui,
+    17px/1.65 'Atkinson Hyperlegible',
+    system-ui,
     -apple-system,
     'Segoe UI',
     Roboto,
@@ -27,11 +34,7 @@ body {
   padding: 48px 16px 40px;
 }
 .prompt {
-  font:
-    15px ui-monospace,
-    Menlo,
-    Consolas,
-    monospace;
+  font: 15px var(--mono);
   color: var(--groen);
   margin: 0 0 12px;
 }
@@ -49,7 +52,14 @@ body {
     animation: none;
   }
 }
+h1,
+h2,
+h3 {
+  font-family: var(--mono);
+  color: var(--groen);
+}
 h1 {
+  text-shadow: 0 0 14px rgba(57, 255, 20, 0.45);
   font-size: clamp(30px, 6vw, 50px);
   line-height: 1.1;
   margin: 0 0 16px;
@@ -104,12 +114,8 @@ a.kaart:focus-visible {
   font-size: 15px;
 }
 .label {
-  font:
-    13px ui-monospace,
-    Menlo,
-    Consolas,
-    monospace;
-  color: var(--groen);
+  font: 13px var(--mono);
+  color: var(--rood);
 }
 .blok {
   background: var(--vlak);
@@ -138,18 +144,21 @@ a.kaart:focus-visible {
 .knop:focus-visible {
   filter: brightness(1.1);
 }
+a.knop,
+a.knop:hover,
+a.knop:focus-visible {
+  color: #04110a;
+}
 .terug {
   display: inline-block;
   margin-bottom: 24px;
   font-size: 15px;
 }
 code {
-  font:
-    0.9em ui-monospace,
-    Menlo,
-    Consolas,
-    monospace;
-  background: var(--vlak);
+  font: 0.9em var(--mono);
+  color: var(--groen);
+  background: #000;
+  border: 1px solid #173a17;
   padding: 1px 5px;
   border-radius: 4px;
 }
@@ -169,5 +178,16 @@ footer {
   font-size: 14px;
 }
 a {
+  color: var(--rood);
+}
+a:hover,
+a:focus-visible {
+  color: var(--groen);
+}
+strong,
+b {
+  color: var(--rood);
+}
+.kaart h3 {
   color: var(--groen);
 }

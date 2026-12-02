@@ -9,23 +9,23 @@
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --ink: #060a06;
-        --panel: #0c140d;
-        --line: #1d4a29;
-        --text: #c2e8c8;
-        --good: #3dff7a;
-        --warn: #ffc247;
-        --bad: #ff4d4d;
+        --ink: #050805;
+        --panel: #0b120b;
+        --line: #1d3a1d;
+        --text: #e6ffe0;
+        --good: #39ff14;
+        --warn: #ff3b5c;
+        --bad: #ff3b5c;
       }
       body {
         background: radial-gradient(ellipse at top, #0f2615 0%, var(--ink) 60%) fixed;
         color: var(--text);
-        font-family: 'IBM Plex Mono', 'Courier New', monospace;
+        font-family: 'JetBrains Mono', 'Courier New', monospace;
         min-height: 100vh;
       }
       .sim-card {
@@ -1082,7 +1082,7 @@
       const regenCanvas = document.getElementById('matrix-regen');
       const btnRegen = document.getElementById('btn-matrix');
       const regenCtx = regenCanvas.getContext('2d');
-      const REGEN_KLEUREN = { rood: '#ff4d4d', groen: '#3dff7a' };
+      const REGEN_KLEUREN = { rood: '#ff3b5c', groen: '#39ff14' };
       const REGEN = { aan: true, kleur: 'rood' };
       const TEKEN_H = 16,
         TEKEN_B = 12,
@@ -1150,7 +1150,7 @@
         for (let k = 0; k < regenKolommen; k++) {
           const rij = regenKop[k];
           const staart = rij - regenLengte[k];
-          if (rij >= 1 && rij <= regenRijen) regenCel(k, rij, '#ffd34d'); // kop: geel
+          if (rij >= 1 && rij <= regenRijen) regenCel(k, rij, '#ff3b5c'); // kop: rood
           if (rij - 1 >= 1 && rij - 1 <= regenRijen)
             regenCel(k, rij - 1, REGEN_KLEUREN[REGEN.kleur]); // erboven: staartkleur
           if (staart >= 1 && staart <= regenRijen) regenCel(k, staart, null); // einde: wissen

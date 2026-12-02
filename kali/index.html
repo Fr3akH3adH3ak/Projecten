@@ -77,6 +77,13 @@
           telefoon kan niets uitvoeren. In <code>/etc</code> staan ook de hashes van mijn
           wachtwoorden, dus die back-up komt nooit online.
         </li>
+        <li>
+          <strong>Claude erop zetten.</strong> De Claude-app voor Linux is nog beta en officieel
+          alleen voor Ubuntu en Debian; Kali is op Debian gebaseerd. Ik installeerde het pakket als
+          root met <code>apt install ./claude-desktop_*.deb</code>, maar start de app als gewone
+          gebruiker: zulke apps weigeren root, omdat hun sandbox dan niet werkt. De app opent nog
+          niet; dat zoek ik nog uit.
+        </li>
       </ol>
 
       <h2>Wat ik ervan leerde</h2>
@@ -111,6 +118,14 @@
           Een klok die achterloopt, laat <code>apt</code> de pakketlijst weigeren: de handtekening
           heeft een datum.
         </li>
+        <li>
+          Een <code>.deb</code> is een installatiepakket, geen programma. Installeren doe ik als
+          root, programma's met een venster start ik als gewone gebruiker.
+        </li>
+        <li>
+          Een programma hangt aan de terminal waarin ik het start: Ctrl + C stopt het ook.
+          <code>nohup</code> en <code>&amp;</code> maken het los.
+        </li>
       </ul>
 
       <h2>Hoe ver ik ben</h2>
@@ -124,6 +139,9 @@
           Begonnen met oefenen: level 0 van OverTheWire Bandit is gehaald. Bandit speel ik als gewone
           gebruiker, niet als root, en de firewall laat alleen de SSH-poort van Bandit extra naar
           buiten. Daarna volgt TryHackMe.
+        </p>
+        <p>
+          Claude Desktop staat erop, maar opent nog niet. Volgende stap: de foutmelding lezen.
         </p>
       </div>
 
