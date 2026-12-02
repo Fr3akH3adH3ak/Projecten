@@ -432,3 +432,62 @@ a.knop.knop-rand {
     font-size: 9pt;
   }
 }
+
+.prijzen { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:18px 0 8px; }
+.prijs { background:#000; border:1px solid var(--lijn); border-radius:10px; padding:16px; }
+.prijs.uitgelicht { border-color:var(--groen); box-shadow:0 0 18px rgba(57,255,20,.18); }
+.prijs h3 { margin:2px 0 4px; }
+.prijs .bedrag { font:700 28px var(--mono); color:var(--groen); margin:0 0 6px; }
+.prijs .zacht { font-size:14px; margin:0 0 12px; }
+.prijs .knop { margin-top:0; }
+.betaal { font-size:14px; }
+
+.ladder { background:#000; border:1px solid var(--lijn); border-radius:10px; padding:16px; margin:16px 0; }
+.ladder h3 { margin:0 0 4px; }
+.ladder > .zacht { font-size:14px; margin:0 0 12px; }
+.treden { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; margin-bottom:14px; }
+.trede { border:1px solid var(--lijn); border-radius:8px; padding:10px; text-align:center; }
+.trede .aantal { display:block; font-size:13px; color:var(--zacht); }
+.trede .bedrag { display:block; font:700 20px var(--mono); color:var(--groen); }
+.trede.uitgelicht { border-color:var(--groen); box-shadow:0 0 14px rgba(57,255,20,.2); }
+.ladder .knop { margin-top:0; }
+
+.trede .oud { display:block; font:13px var(--mono); color:var(--zacht); text-decoration:line-through; }
+.trede .intro { display:block; font:11px var(--mono); color:#7fdc6a; margin-top:2px; }
+.alles { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; background:#000; border:2px solid var(--groen); border-radius:10px; padding:18px; margin:16px 0; box-shadow:0 0 22px rgba(57,255,20,.22); }
+.alles > div:first-child { flex:1 1 320px; }
+.alles h3 { margin:4px 0; }
+.alles .zacht { margin:0; font-size:14px; }
+.alles-prijs { text-align:center; }
+.alles-prijs .bedrag { display:block; font:700 34px var(--mono); color:var(--groen); margin-bottom:8px; }
+.alles-prijs .knop { margin-top:0; }
+
+.trede { display:flex; flex-direction:column; justify-content:center; }
+.alles-prijs .oud { display:block; font:15px var(--mono); color:var(--zacht); text-decoration:line-through; }
+.alles-prijs .intro { display:block; font:12px var(--mono); color:#7fdc6a; margin:-4px 0 8px; }
+
+.alles .bonus { margin:8px 0 0; font:13px var(--mono); color:#7fdc6a; }
+
+/* ---- Winkel in hacker-look ---- */
+.ladder { position:relative; padding-top:0; overflow:hidden; font-family:inherit; }
+.ladder .balk { display:flex; align-items:center; gap:6px; margin:0 -16px 12px; padding:8px 12px; background:#0b140b; border-bottom:1px solid var(--lijn); }
+.ladder .balk span { width:10px; height:10px; border-radius:50%; background:#1f3a1f; }
+.ladder .balk span:first-child { background:var(--rood); opacity:.7; }
+.ladder .balk code { margin-left:8px; font:12px var(--mono); color:var(--zacht); }
+.cmdregel { font:13px var(--mono); color:#7fdc6a; margin:0 0 6px; }
+.ladder h3, .alles h3 { text-shadow:0 0 8px rgba(57,255,20,.45); }
+.scan::after { content:''; position:absolute; inset:0; pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(57,255,20,.035) 0 1px, transparent 1px 3px); }
+.trede { font-family:var(--mono); background:#020602; }
+.trede .aantal::before { content:'['; color:var(--lijn); margin-right:3px; }
+.trede .aantal::after { content:']'; color:var(--lijn); margin-left:3px; }
+.trede:hover { border-color:var(--groen); box-shadow:0 0 12px rgba(57,255,20,.25); }
+.ladder .knop, .alles .knop { font-family:var(--mono); letter-spacing:.3px; }
+.alles .label { font-family:var(--mono); }
+.alles { background:#020602 repeating-linear-gradient(0deg, rgba(57,255,20,.04) 0 1px, transparent 1px 3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .alles { animation: puls 3s ease-in-out infinite; }
+  @keyframes puls { 50% { box-shadow:0 0 30px rgba(57,255,20,.38); } }
+}
+.trede .aantal { white-space:nowrap; font-size:11.5px; }
+.treden { grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); }

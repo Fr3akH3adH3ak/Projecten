@@ -135,8 +135,9 @@ mbbz 0x4fe00000 -- dr</pre>
     <script>
       (function () {
         // Vul hier je prijzen in, bijvoorbeeld '4,95'. Leeg = prijs op aanvraag.
-        var PRIJS_LOS = '';
-        var PRIJS_BUNDEL = '';
+        // PAYHIP: vervang hieronder https://payhip.com/b/VOORBEELD door de echte links.
+        var PRIJS_LOS = '2,50';
+        var PRIJS_BUNDEL = '25';
         var AANTAL = 28;
 
         var MAIL = ['freakmoremorefreaks', 'outlook.com'].join('@');
@@ -193,7 +194,7 @@ mbbz 0x4fe00000 -- dr</pre>
               ['Firewall omzeilen... 67%', ''],
               ['Firewall omzeilen... 99%', ''],
               ['ACCESS DENIED', 'rood'],
-              ['Dit briefje is niet te kraken. Wel te koop:', ''],
+              ['Dit briefje is niet te kraken. Wel te koop, betalen met iDEAL:', ''],
             ];
             var i = 0;
             function volgende() {
@@ -209,11 +210,11 @@ mbbz 0x4fe00000 -- dr</pre>
                 keuze.className = 'koop';
                 var los = document.createElement('a');
                 los.className = 'knop';
-                los.href = mailLink(briefje, briefje + ' (los briefje)');
+                los.href = 'https://payhip.com/b/VOORBEELD';
                 los.textContent = 'Dit briefje · ' + prijs(PRIJS_LOS);
                 var bundel = document.createElement('a');
                 bundel.className = 'knop knop-rand';
-                bundel.href = mailLink(briefje, 'de hele bundel van ' + AANTAL + ' briefjes');
+                bundel.href = 'https://payhip.com/b/VOORBEELD';
                 bundel.textContent = 'Alle ' + AANTAL + ' briefjes · ' + prijs(PRIJS_BUNDEL);
                 keuze.appendChild(los);
                 keuze.appendChild(bundel);
