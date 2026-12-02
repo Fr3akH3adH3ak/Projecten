@@ -9,6 +9,20 @@
       content="Zelf leren programmeren, van Linux en Python tot C en elektronica, op weg naar cybersecurity."
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050805" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:site_name" content="freakyshits.org" />
+    <meta property="og:title" content="Projecten van Silvano" />
+    <meta property="og:description" content="Zelf leren programmeren, van Linux en Python tot C en elektronica, op weg naar cybersecurity." />
+    <meta property="og:url" content="https://freakyshits.org/" />
+    <meta property="og:image" content="https://freakyshits.org/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Projecten van Silvano: zwart scherm met neon groene terminaltekst" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <main class="wrap">
@@ -72,9 +86,12 @@
         <p>
           De bundel heeft 28 briefjes over onder meer Linux, Git, Python, HTML, CSS, JavaScript,
           PHP, SQL, C, netwerken, DNS, webbeveiliging, Alpine Linux op een tablet, Kali Linux, een Linux-machine
-          dichtzetten en een ESP32. De briefjes zijn betaald, de prijs krijg je op aanvraag (zie
-          <a href="#contact">contact</a>).
+          dichtzetten en een ESP32.
         </p>
+        <!-- PRIJS: vul je bedrag in, haal dit commentaar weg en zet de regel hieronder aan.
+        <p><strong>De hele bundel: € __ </strong> · los briefje € __ · bestellen via <a href="#contact">e-mail</a></p>
+        -->
+        <p>Wil je ze hebben? <a href="#contact">Mail me</a>, dan stuur ik je de prijs en de PDF's.</p>
         <p>Eén briefje mag je gratis bekijken, zodat je ziet hoe ze eruitzien:</p>
         <p>
           <a class="knop" href="spiekbriefjes/spiekbriefje-linux-terminal.pdf">Gratis: De Linux-terminal (PDF)</a>
@@ -84,26 +101,22 @@
       <h2>Contact</h2>
       <div class="blok" id="contact">
         <p>
-          Wil je een prijs voor de spiekbriefjes of mijn leermateriaal, of heb je een vraag over een
-          project? Bel, app of mail me.
+          Wil je de spiekbriefjes of mijn leermateriaal, of heb je een vraag over een project? Mail
+          me, dan krijg je zo snel mogelijk antwoord.
         </p>
         <p>
           <a class="knop" id="mailknop" href="#contact">E-mail</a>
-          <a class="knop" id="belknop" href="#contact">Bel of app</a>
         </p>
         <p class="zacht" id="contactregel">
-          Zet JavaScript aan om mijn e-mailadres en nummer te zien.
+          Zet JavaScript aan om mijn e-mailadres te zien.
         </p>
       </div>
       <script>
         (function () {
           var m = ['freakmoremorefreaks', 'outlook.com'].join('@');
-          var t = [];
           var mail = document.getElementById('mailknop');
-          var bel = document.getElementById('belknop');
           mail.href = 'mailto:' + m + '?subject=' + encodeURIComponent('Vraag via freakyshits.org');
-          bel.href = 'tel:+31' + t.join('').slice(1);
-          document.getElementById('contactregel').textContent = m + ' · ' + t.join('-');
+          document.getElementById('contactregel').textContent = m;
         })();
       </script>
 

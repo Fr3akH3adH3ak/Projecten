@@ -4,9 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>System Access Simulator</title>
+    <meta name="description" content="Een hackerspel in de browser: drie levels, geluid, highscores, een wachtwoordtest en Matrix-regen. Alles in het spel is verzonnen." />
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
     />
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
@@ -125,11 +128,42 @@
           transition: none;
         }
       }
+      a.terug {
+        position: relative;
+        z-index: 2;
+        display: inline-block;
+        margin-bottom: 16px;
+        padding: 2px 8px;
+        background: #050805;
+        border-radius: 4px;
+        color: #ff3b5c;
+        font-size: 14px;
+        text-decoration: underline;
+      }
+      a.terug:hover,
+      a.terug:focus-visible {
+        color: #39ff14;
+      }
     </style>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050805" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:site_name" content="freakyshits.org" />
+    <meta property="og:title" content="System Access Simulator" />
+    <meta property="og:description" content="Een hackerspel in de browser: drie levels, geluid, highscores, een wachtwoordtest en Matrix-regen. Alles in het spel is verzonnen." />
+    <meta property="og:url" content="https://freakyshits.org/system-access-simulator/" />
+    <meta property="og:image" content="https://freakyshits.org/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Projecten van Silvano: zwart scherm met neon groene terminaltekst" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <canvas id="matrix-regen" aria-hidden="true"></canvas>
     <main class="container py-4" style="max-width: 760px">
+      <a class="terug" href="../">← Terug naar alle projecten</a>
       <div class="card sim-card">
         <div
           class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center py-3"
@@ -1193,6 +1227,10 @@
       zetRegen(REGEN.aan);
       startLevel(0);
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
   </body>
 </html>
