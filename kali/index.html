@@ -71,9 +71,11 @@
           netwerkadres krijgen, websites, updates en de klok mogen naar buiten.
         </li>
         <li>
-          <strong>Een back-up.</strong> Mijn thuismap ingepakt met <code>tar</code> en op een gewiste
-          Android-telefoon gezet, aangesloten op alleen bestandsoverdracht: de laptop ziet dan alleen
-          bestanden, en de telefoon kan niets uitvoeren.
+          <strong>Back-ups.</strong> Mijn thuismap én de instellingen van het systeem in
+          <code>/etc</code> ingepakt met <code>tar</code> en op een gewiste Android-telefoon gezet,
+          aangesloten op alleen bestandsoverdracht: de laptop ziet dan alleen bestanden, en de
+          telefoon kan niets uitvoeren. In <code>/etc</code> staan ook de hashes van mijn
+          wachtwoorden, dus die back-up komt nooit online.
         </li>
       </ol>
 
@@ -101,6 +103,9 @@
         <li>
           Een firewall die ook uitgaand verkeer tegenhoudt, laat kwaadaardige software niet zomaar
           naar buiten bellen.
+        </li>
+        <li>
+          Een back-up van mijn thuismap mist de systeeminstellingen: die staan in <code>/etc</code>.
         </li>
         <li>
           Een klok die achterloopt, laat <code>apt</code> de pakketlijst weigeren: de handtekening
