@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mijn portfolio · freakyshits.org</title>
+    <meta
+      name="description"
+      content="Wie ik ben, wat ik kan en wat ik gebouwd heb: zelf leren programmeren, op weg naar cybersecurity."
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050805" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:site_name" content="freakyshits.org" />
+    <meta property="og:title" content="Mijn portfolio" />
+    <meta property="og:description" content="Wie ik ben, wat ik kan en wat ik gebouwd heb, op weg naar cybersecurity." />
+    <meta property="og:url" content="https://freakyshits.org/portfolio/" />
+    <meta property="og:image" content="https://freakyshits.org/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Projecten van Silvano: zwart scherm met neon groene terminaltekst" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="portfolio">
+    <main class="wrap">
+      <a class="terug" href="../">← Terug naar alle projecten</a>
+      <p class="prompt">freakserver:~$ cat portfolio.txt</p>
+      <h1>Mijn portfolio</h1>
+      <p class="intro">
+        Silvano Rinaldi. Ik leer mezelf programmeren en werk toe naar cybersecurity. Ik leer door
+        te bouwen, en ik schrijf alles op: ook wat misging.
+      </p>
+      <p class="geen-print">
+        <a class="knop" href="portfolio.pdf">Download als PDF (2 A4)</a>
+      </p>
+
+      <h2>Over mij</h2>
+      <ul class="leer">
+        <li>Sinds mei 2026 leer ik zelf programmeren, vaak 6 tot 8 uur per dag.</li>
+        <li>
+          Ik begon met HTML, CSS en JavaScript op mijn telefoon. Daarna kwamen Python, Git, Node.js,
+          PHP en C. Nu werk ik in de Linux-terminal, in iSH op mijn iPhone en op mijn eigen
+          Kali-laptop.
+        </li>
+        <li>
+          Sinds 16 oktober 2026 houd ik een leerlog bij: wat ik deed, wat er misging en wat ik
+          ervan leerde.
+        </li>
+        <li>
+          Ik leer het best door te luisteren. Daarom maak ik van mijn leerstof luisterboeken.
+        </li>
+        <li>
+          Ik leer met hulp van AI. Elke stap probeer ik zelf uit en ik schrijf op wat ik ervan
+          leerde.
+        </li>
+      </ul>
+
+      <h2>Wat ik kan</h2>
+      <table class="tabel">
+        <tr>
+          <th>Linux en Git</th>
+          <td>De terminal, rechten, pakketten, processen, versiebeheer met Git en GitHub</td>
+        </tr>
+        <tr>
+          <th>Python</th>
+          <td>Lijsten, dictionaries, sets, list comprehensions, try/except, SQLite</td>
+        </tr>
+        <tr>
+          <th>Web</th>
+          <td>HTML, CSS, JavaScript, Bootstrap 5; deze site draait op GitHub Pages</td>
+        </tr>
+        <tr>
+          <th>Server</th>
+          <td>Node.js met Express, PHP met sessies, SQLite, wachtwoord-hashes en CSRF-tokens</td>
+        </tr>
+        <tr>
+          <th>Netwerken</th>
+          <td>IP-adressen, poorten, DNS, SSH, een firewall (ufw) instellen</td>
+        </tr>
+        <tr>
+          <th>C</th>
+          <td>Compileren met gcc, geheugen met malloc en free, de terminal besturen</td>
+        </tr>
+        <tr>
+          <th>Hardware</th>
+          <td>Zelf U-Boot en een Linux-kernel gebouwd voor een oude tablet; een eigen ESP32-ontwerp</td>
+        </tr>
+      </table>
+
+      <h2>Wat ik gebouwd heb</h2>
+      <div class="kaarten klein">
+        <a class="kaart" href="../system-access-simulator/">
+          <h3>System Access Simulator</h3>
+          <p>Hackerspel in de browser: drie levels, geluid, highscores en een wachtwoordtest.</p>
+        </a>
+        <a class="kaart" href="../tablet/">
+          <h3>Linux op een oude tablet</h3>
+          <p>Start zelf in Alpine Linux, met mijn eigen U-Boot en kernel, wifi en SSH.</p>
+        </a>
+        <a class="kaart" href="../kali/">
+          <h3>Kali op een oude laptop</h3>
+          <p>Laptop met kapot scherm aan de tv: nagelopen, dichtgezet en met een back-up.</p>
+        </a>
+        <a class="kaart" href="../esp32-multitool/">
+          <h3>ESP32-multitool</h3>
+          <p>Zelf ontworpen handapparaat met scherm, IR, twee radio's, SD-kaart en accu.</p>
+        </a>
+        <a class="kaart" href="../hackerkamer/">
+          <h3>Mijn hackerkamer</h3>
+          <p>Een bewegende kamer bij nacht, getekend in canvas met JavaScript.</p>
+        </a>
+        <a class="kaart" href="https://github.com/Fr3akH3adH3ak/Projecten/tree/main/matrix-in-c">
+          <h3>Matrix-regen in C</h3>
+          <p>Vallende tekens over je hele terminal, met kleur- en snelheidskeuze.</p>
+        </a>
+      </div>
+      <p class="zacht">
+        Ook gemaakt, niet op deze site: het spel en een website met offerteformulier en
+        beheerpagina in PHP, en 28 spiekbriefjes van één A4.
+      </p>
+
+      <h2 class="nieuwe-blz">Hoe ik werk</h2>
+      <ul class="leer">
+        <li>
+          <strong>Veiligheid eerst.</strong> Mijn eerste les: een controle in de browser is geen
+          beveiliging. Geheimen horen op de server, nooit in de browser of in Git.
+        </li>
+        <li>
+          <strong>Fouten opschrijven.</strong> Bij elk project staat wat er misging en hoe ik het
+          oploste. Wat ik niet heb getest, schrijf ik erbij.
+        </li>
+        <li>
+          <strong>Alleen op mijn eigen apparaten.</strong> Ik test alleen wat van mij is of waar ik
+          toestemming voor heb. Alles in mijn spellen is verzonnen.
+        </li>
+        <li>
+          <strong>Eerst kijken, dan veranderen.</strong> Eerst kopiëren en controleren, dan pas
+          verwijderen. Een dienst die ik niet gebruik, zet ik uit.
+        </li>
+      </ul>
+
+      <h2>Waar ik nu ben</h2>
+      <ul class="leer">
+        <li>OverTheWire Bandit: level 0 gehaald. Daarna TryHackMe.</li>
+        <li>Les 3: HTTP en HTTPS. Daarna een eigen Linux-server met SSH en een firewall.</li>
+        <li>De ESP32-multitool bouwen, in zes fases.</li>
+      </ul>
+
+      <h2>Contact</h2>
+      <div class="blok" id="contact">
+        <p>Vragen, of wil je meer zien? Mail me, dan krijg je zo snel mogelijk antwoord.</p>
+        <p class="geen-print"><a class="knop" id="mailknop" href="../#contact">E-mail</a></p>
+        <p class="zacht" id="contactregel">Mijn e-mailadres staat op freakyshits.org.</p>
+      </div>
+      <script>
+        (function () {
+          var m = ['freakmoremorefreaks', 'outlook.com'].join('@');
+          var mail = document.getElementById('mailknop');
+          mail.href = 'mailto:' + m + '?subject=' + encodeURIComponent('Vraag over je portfolio');
+          document.getElementById('contactregel').textContent = m + ' · freakyshits.org';
+        })();
+      </script>
+
+      <footer>
+        © 2026 Silvano Rinaldi · Alle rechten voorbehouden. Bekijken mag, kopiëren of hergebruiken
+        alleen met mijn toestemming.
+      </footer>
+    </main>
+  </body>
+</html>

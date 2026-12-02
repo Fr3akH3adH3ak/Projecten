@@ -192,3 +192,243 @@ b {
 .kaart h3 {
   color: var(--groen);
 }
+
+/* ---------- Tabel (portfolio) ---------- */
+table.tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+table.tabel th,
+table.tabel td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-top: 1px solid var(--lijn);
+}
+table.tabel th {
+  font: 700 14px var(--mono);
+  color: #7fdc6a;
+  white-space: nowrap;
+  width: 1%;
+}
+.kaarten.klein .kaart {
+  padding: 14px 16px;
+}
+.kaarten.klein .kaart h3 {
+  font-size: 16px;
+}
+.kaarten.klein .kaart p {
+  margin: 0;
+}
+
+/* ---------- Commando's in blokken ---------- */
+.cmds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+.cmd {
+  position: relative;
+  background: var(--vlak);
+  border: 1px solid var(--lijn);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.cmd p {
+  margin: 0 70px 6px 0;
+  font-size: 14px;
+  color: var(--zacht);
+}
+.cmd pre {
+  margin: 0;
+  font: 14px/1.5 var(--mono);
+  color: var(--groen);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.kopieer {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font: 12px var(--mono);
+  color: var(--groen);
+  background: #000;
+  border: 1px solid var(--lijn);
+  border-radius: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.kopieer:hover,
+.kopieer:focus-visible {
+  border-color: var(--groen);
+  outline: none;
+}
+.let-op {
+  color: var(--rood);
+}
+
+/* ---------- Spiekbriefjes op slot (spelletje) ---------- */
+.slot-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.slot {
+  background: var(--vlak);
+  border: 1px solid var(--lijn);
+  border-radius: 10px;
+  padding: 18px;
+}
+.slot h3 {
+  margin: 0 0 4px;
+}
+.slot > p {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+.vaag {
+  position: relative;
+  background: #000;
+  border: 1px solid var(--lijn);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  user-select: none;
+}
+.vaag pre {
+  margin: 0;
+  font: 14px/1.6 var(--mono);
+  color: var(--groen);
+  filter: blur(5px);
+}
+.vaag::after {
+  content: '[ OP SLOT ]';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 15px var(--mono);
+  color: var(--groen);
+  text-shadow: 0 0 10px rgba(57, 255, 20, 0.6);
+}
+button.knop {
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.knop:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.kraak-scherm {
+  margin-top: 12px;
+  background: #000;
+  border: 1px solid var(--lijn);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: 13px/1.6 var(--mono);
+  color: var(--zacht);
+}
+.kraak-scherm p {
+  margin: 0;
+}
+.kraak-scherm .rood {
+  color: var(--rood);
+  font-weight: 700;
+}
+.koop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.koop .knop {
+  margin-top: 0;
+  font-size: 14px;
+  font-family: var(--mono);
+}
+a.knop.knop-rand {
+  background: transparent;
+  color: var(--groen);
+  border: 1px solid var(--groen);
+}
+
+/* ---------- Printen: het portfolio past op 2 A4 ---------- */
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  html,
+  body {
+    background: var(--bg);
+  }
+  body {
+    font-size: 11pt;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .wrap {
+    max-width: none;
+    padding: 12mm 14mm;
+  }
+  .nieuwe-blz {
+    break-before: page;
+    padding-top: 12mm;
+    margin-top: 0;
+  }
+  .terug,
+  .prompt,
+  .geen-print {
+    display: none !important;
+  }
+  h1 {
+    font-size: 26pt;
+    margin-bottom: 6px;
+  }
+  h2 {
+    font-size: 14pt;
+    margin: 18px 0 6px;
+    break-after: avoid;
+  }
+  .intro {
+    margin-bottom: 12px;
+  }
+  ul.leer li {
+    margin-bottom: 3px;
+  }
+  table.tabel {
+    font-size: 10pt;
+  }
+  table.tabel th,
+  table.tabel td {
+    padding: 4px 8px;
+  }
+  .kaarten {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px;
+  }
+  .kaart,
+  .blok,
+  tr {
+    break-inside: avoid;
+  }
+  .kaarten.klein .kaart {
+    padding: 8px 10px;
+  }
+  .kaarten.klein .kaart h3 {
+    font-size: 11pt;
+  }
+  .kaarten.klein .kaart p {
+    font-size: 9.5pt;
+  }
+  footer {
+    margin-top: 16px;
+    font-size: 9pt;
+  }
+}

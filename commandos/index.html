@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mijn commando's · freakyshits.org</title>
+    <meta
+      name="description"
+      content="De Linux-, Git- en netwerkcommando's die ik elke dag gebruik, met uitleg in gewoon Nederlands."
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050805" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:site_name" content="freakyshits.org" />
+    <meta property="og:title" content="Mijn commando's" />
+    <meta property="og:description" content="De commando's die ik elke dag gebruik, in gewoon Nederlands." />
+    <meta property="og:url" content="https://freakyshits.org/commandos/" />
+    <meta property="og:image" content="https://freakyshits.org/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Projecten van Silvano: zwart scherm met neon groene terminaltekst" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="terug" href="../">← Terug naar alle projecten</a>
+      <p class="prompt">freakserver:~$ cat commandos.txt</p>
+      <h1>Mijn commando's</h1>
+      <p class="intro">
+        De commando's die ik het meest gebruik, elk in een eigen blok. Tik op <em>Kopieer</em> en
+        plak het in je terminal. Dit is een greep uit mijn eigen lijst; de rest staat in mijn
+        spiekbriefjes.
+      </p>
+
+      <h2>Linux: rondkijken en bestanden</h2>
+      <div class="cmds">
+        <div class="cmd"><p>Waar ben ik?</p><pre>pwd</pre></div>
+        <div class="cmd"><p>Alles tonen, ook verborgen bestanden</p><pre>ls -la</pre></div>
+        <div class="cmd"><p>Een map omhoog</p><pre>cd ..</pre></div>
+        <div class="cmd"><p>Een map met tussenmappen maken</p><pre>mkdir -p projecten/test</pre></div>
+        <div class="cmd"><p>Een map kopiëren</p><pre>cp -r map1 map2</pre></div>
+        <div class="cmd">
+          <p>Een bestand verwijderen <span class="let-op">(geen prullenbak!)</span></p>
+          <pre>rm bestand.txt</pre>
+        </div>
+      </div>
+
+      <h2>Linux: lezen en zoeken</h2>
+      <div class="cmds">
+        <div class="cmd"><p>Bladeren door een lang bestand (stoppen met q)</p><pre>less bestand.txt</pre></div>
+        <div class="cmd"><p>Live meekijken met een log (stoppen met Ctrl+C)</p><pre>tail -f bestand.log</pre></div>
+        <div class="cmd"><p>Tekst zoeken in alle bestanden van een map</p><pre>grep -r "Python" .</pre></div>
+        <div class="cmd"><p>Bestanden zoeken op naam</p><pre>find . -name "*.txt"</pre></div>
+        <div class="cmd"><p>De uitvoer van het ene commando in het volgende</p><pre>ls -la | grep ".txt"</pre></div>
+        <div class="cmd"><p>Tweede commando alleen als het eerste lukt</p><pre>mkdir lab &amp;&amp; cd lab</pre></div>
+      </div>
+
+      <h2>Linux: systeem en netwerk</h2>
+      <div class="cmds">
+        <div class="cmd"><p>Schijfruimte</p><pre>df -h</pre></div>
+        <div class="cmd"><p>Alle draaiende processen</p><pre>ps aux</pre></div>
+        <div class="cmd"><p>IP-adressen en netwerkkaarten</p><pre>ip a</pre></div>
+        <div class="cmd"><p>DNS opzoeken</p><pre>nslookup example.com</pre></div>
+        <div class="cmd"><p>Pakketlijst verversen en alles bijwerken</p><pre>sudo apt update &amp;&amp; sudo apt upgrade</pre></div>
+        <div class="cmd"><p>Hulp bij een commando</p><pre>man ls</pre></div>
+      </div>
+
+      <h2>Git</h2>
+      <div class="cmds">
+        <div class="cmd"><p>Wat is er veranderd?</p><pre>git status</pre></div>
+        <div class="cmd"><p>Alles klaarzetten voor opslaan</p><pre>git add .</pre></div>
+        <div class="cmd"><p>Opslaan met een beschrijving</p><pre>git commit -m "Wat je gedaan hebt"</pre></div>
+        <div class="cmd"><p>Geschiedenis, één regel per commit</p><pre>git log --oneline</pre></div>
+        <div class="cmd"><p>Een nieuwe tak maken en erheen gaan</p><pre>git switch -c proef</pre></div>
+        <div class="cmd"><p>Terug naar de hoofdtak</p><pre>git switch main</pre></div>
+      </div>
+
+      <h2>Mijn computer nalopen</h2>
+      <div class="cmds">
+        <div class="cmd"><p>Open poorten en welk programma erbij hoort</p><pre>sudo ss -tulpn</pre></div>
+        <div class="cmd"><p>Wie kan er inloggen?</p><pre>grep -E 'sh$' /etc/passwd | cut -d: -f1</pre></div>
+        <div class="cmd"><p>Schijven en USB-sticks bekijken</p><pre>lsblk</pre></div>
+        <div class="cmd"><p>Hoe staat mijn firewall?</p><pre>sudo ufw status verbose</pre></div>
+      </div>
+
+      <h2>Meer in mijn spiekbriefjes</h2>
+      <p class="zacht">
+        Deze twee zijn op slot. Probeer ze maar te kraken.
+      </p>
+      <!--
+        PRIJZEN: vul hieronder in de script bij PRIJS_LOS en PRIJS_BUNDEL je bedrag in,
+        bijvoorbeeld '4,95'. Leeg = "prijs op aanvraag".
+        De tekst in de vergrendelde blokken is nep: de echte inhoud staat NIET in deze pagina,
+        want iedereen kan de broncode lezen.
+      -->
+      <div class="slot-raster">
+        <div class="slot" data-briefje="Kali-laptop checken en beveiligen">
+          <h3>Kali-laptop checken en beveiligen</h3>
+          <p class="zacht">Nalopen, SSH uit, een firewall die in én uit dichtzet, en een back-up.</p>
+          <div class="vaag" aria-hidden="true">
+            <pre>xq --vrk 7 /mrt/pz ⏎ zw
+fnn -lqa | tp 'k3$' -c4
+hvz wdq -m ckb 21 &amp;&amp; ql
+oaq zubr --yt 443/xcm</pre>
+          </div>
+          <button class="knop kraak" type="button">Kraak dit briefje</button>
+          <div class="kraak-scherm" aria-live="polite" hidden></div>
+        </div>
+        <div class="slot" data-briefje="Opstarten zonder Android">
+          <h3>Opstarten zonder Android</h3>
+          <p class="zacht">Een oude tablet via USB (FEL) laten starten met mijn eigen U-Boot en kernel.</p>
+          <div class="vaag" aria-hidden="true">
+            <pre>yvl-zbq qd -k 0x4a ⏎ pp
+mbr kz.jim 0x42000000
+sjrz vo=hbp1 crw qzq.ix
+mbbz 0x4fe00000 -- dr</pre>
+          </div>
+          <button class="knop kraak" type="button">Kraak dit briefje</button>
+          <div class="kraak-scherm" aria-live="polite" hidden></div>
+        </div>
+      </div>
+      <p>
+        Benieuwd hoe een briefje eruitziet?
+        <a href="../spiekbriefjes/spiekbriefje-linux-terminal.pdf">Bekijk gratis: De Linux-terminal (PDF)</a>
+      </p>
+
+      <footer>
+        © 2026 Silvano Rinaldi · Alle rechten voorbehouden. Bekijken mag, kopiëren of hergebruiken
+        alleen met mijn toestemming.
+      </footer>
+    </main>
+    <script>
+      (function () {
+        // Vul hier je prijzen in, bijvoorbeeld '4,95'. Leeg = prijs op aanvraag.
+        var PRIJS_LOS = '';
+        var PRIJS_BUNDEL = '';
+        var AANTAL = 28;
+
+        var MAIL = ['freakmoremorefreaks', 'outlook.com'].join('@');
+        var rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Kopieerknop bij elk commando
+        document.querySelectorAll('.cmd').forEach(function (blok) {
+          var knop = document.createElement('button');
+          knop.type = 'button';
+          knop.className = 'kopieer';
+          knop.textContent = 'Kopieer';
+          knop.addEventListener('click', function () {
+            var tekst = blok.querySelector('pre').textContent;
+            var klaar = function () {
+              knop.textContent = 'Gekopieerd';
+              setTimeout(function () { knop.textContent = 'Kopieer'; }, 1500);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+              navigator.clipboard.writeText(tekst).then(klaar, function () { kies(blok, knop); });
+            } else {
+              kies(blok, knop);
+            }
+          });
+          blok.appendChild(knop);
+        });
+        // Lukt kopiëren niet (oude browser), dan selecteren we de tekst zodat je zelf kopieert.
+        function kies(blok, knop) {
+          var r = document.createRange();
+          r.selectNodeContents(blok.querySelector('pre'));
+          var s = window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+          knop.textContent = 'Geselecteerd';
+          setTimeout(function () { knop.textContent = 'Kopieer'; }, 1500);
+        }
+
+        // Het spelletje: proberen te kraken, en dan de prijs
+        function prijs(p) { return p ? '€ ' + p : 'prijs op aanvraag'; }
+        function mailLink(briefje, wat) {
+          return 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Spiekbriefje: ' + wat) +
+            '&body=' + encodeURIComponent('Hoi Silvano,\n\nIk wil graag: ' + wat + '.\n');
+        }
+        document.querySelectorAll('.slot').forEach(function (slot) {
+          var knop = slot.querySelector('.kraak');
+          var scherm = slot.querySelector('.kraak-scherm');
+          var briefje = slot.dataset.briefje;
+          knop.addEventListener('click', function () {
+            knop.disabled = true;
+            scherm.hidden = false;
+            scherm.textContent = '';
+            var regels = [
+              ['> crack "' + briefje + '"', ''],
+              ['Firewall omzeilen... 23%', ''],
+              ['Firewall omzeilen... 67%', ''],
+              ['Firewall omzeilen... 99%', ''],
+              ['ACCESS DENIED', 'rood'],
+              ['Dit briefje is niet te kraken. Wel te koop:', ''],
+            ];
+            var i = 0;
+            function volgende() {
+              if (i < regels.length) {
+                var p = document.createElement('p');
+                p.textContent = regels[i][0];
+                if (regels[i][1]) p.className = regels[i][1];
+                scherm.appendChild(p);
+                i++;
+                setTimeout(volgende, rustig ? 0 : 450);
+              } else {
+                var keuze = document.createElement('div');
+                keuze.className = 'koop';
+                var los = document.createElement('a');
+                los.className = 'knop';
+                los.href = mailLink(briefje, briefje + ' (los briefje)');
+                los.textContent = 'Dit briefje · ' + prijs(PRIJS_LOS);
+                var bundel = document.createElement('a');
+                bundel.className = 'knop knop-rand';
+                bundel.href = mailLink(briefje, 'de hele bundel van ' + AANTAL + ' briefjes');
+                bundel.textContent = 'Alle ' + AANTAL + ' briefjes · ' + prijs(PRIJS_BUNDEL);
+                keuze.appendChild(los);
+                keuze.appendChild(bundel);
+                scherm.appendChild(keuze);
+                knop.textContent = 'Nog een keer proberen';
+                knop.disabled = false;
+              }
+            }
+            volgende();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

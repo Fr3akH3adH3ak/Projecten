@@ -13,6 +13,8 @@ spellen is verzonnen.
 
 | Project | Wat het is | Bekijken |
 | --- | --- | --- |
+| Mijn portfolio | Wie ik ben, wat ik kan en hoe ik werk, ook als PDF van 2 A4 | [lees](https://freakyshits.org/portfolio/) |
+| Mijn commando's | De Linux- en Git-commando's die ik elke dag gebruik, om te kopiëren | [bekijk](https://freakyshits.org/commandos/) |
 | System Access Simulator | Een hackerspel in de browser: drie levels, geluid, highscores, een wachtwoordtest en Matrix-regen | [speel](https://freakyshits.org/system-access-simulator/) · [code](system-access-simulator/) |
 | Linux op een oude tablet | Een oude Android-tablet die zelf in Alpine Linux start, met mijn eigen U-Boot en kernel | [lees](https://freakyshits.org/tablet/) |
 | Kali op een oude laptop | Een laptop met een kapot scherm als Kali-machine aan de tv: nagelopen, dichtgezet en met een back-up | [lees](https://freakyshits.org/kali/) |
