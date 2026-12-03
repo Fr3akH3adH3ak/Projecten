@@ -34,7 +34,7 @@
     for (var i = 0; i < kolommen; i++) {
       var teken = TEKENS[Math.floor(Math.random() * TEKENS.length)];
       var y = druppels[i] * GROOTTE;
-      x.fillStyle = Math.random() < 0.08 ? 'rgba(200, 255, 190, 0.55)' : 'rgba(57, 255, 20, 0.32)';
+      x.fillStyle = Math.random() < 0.08 ? 'rgba(200, 255, 190, 0.55)' : 'rgba(57, 255, 20, 0.25)';
       x.fillText(teken, i * GROOTTE, y);
       if (y > hoog && Math.random() > 0.975) druppels[i] = 0;
       druppels[i] += 0.55;
