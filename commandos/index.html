@@ -210,11 +210,11 @@ mbbz 0x4fe00000 -- dr</pre>
                 keuze.className = 'koop';
                 var los = document.createElement('a');
                 los.className = 'knop';
-                los.href = 'https://payhip.com/b/VOORBEELD';
+                los.href = mailLink(briefje, briefje + ' (los briefje)');
                 los.textContent = 'Dit briefje · ' + prijs(PRIJS_LOS);
                 var bundel = document.createElement('a');
                 bundel.className = 'knop knop-rand';
-                bundel.href = 'https://payhip.com/b/VOORBEELD';
+                bundel.href = 'https://payhip.com/b/Va8hb';
                 bundel.textContent = 'Alle ' + AANTAL + ' briefjes · ' + prijs(PRIJS_BUNDEL);
                 keuze.appendChild(los);
                 keuze.appendChild(bundel);
