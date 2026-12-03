@@ -1,3 +1,4 @@
+/* © 2026 Silvano Rinaldi. Alle rechten voorbehouden. Niet kopiëren, hergebruiken of verspreiden zonder mijn toestemming. Zie LICENSE. */
 /* Matrix-regen op de achtergrond van elke pagina.
    Rustig en gedimd, zodat de tekst goed leesbaar blijft.
    Staat stil als iemand "minder beweging" heeft ingesteld, en pauzeert als het tabblad niet zichtbaar is. */

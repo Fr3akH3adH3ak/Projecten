@@ -1,3 +1,4 @@
+// © 2026 Silvano Rinaldi. Alle rechten voorbehouden. Niet kopiëren, hergebruiken of verspreiden zonder mijn toestemming. Zie LICENSE.
 // matrix_v2.c - vallende tekens over je hele terminal, met een kleur- en snelheidskeuze
 //
 // Gebruik:  ./matrix_v2 [kleur] [wachttijd_in_ms]

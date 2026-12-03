@@ -2,6 +2,11 @@
 
 **Live: [freakyshits.org](https://freakyshits.org)**
 
+> [!WARNING]
+> © 2026 Silvano Rinaldi. Alle rechten voorbehouden. Bekijken en uitproberen mag, maar
+> **niet kopiëren, hergebruiken of verspreiden** zonder mijn schriftelijke toestemming.
+> Zie [LICENSE](LICENSE). Toestemming vragen kan via [freakyshits.org](https://freakyshits.org).
+
 Ik leer mezelf sinds mei 2026 programmeren, van Linux en Python tot PHP, C en
 elektronica, op weg naar cybersecurity. Hier laat ik een paar dingen zien die
 ik zelf gebouwd heb. Ik oefen alleen op mijn eigen apparaten, en alles in mijn

@@ -1,3 +1,4 @@
+// © 2026 Silvano Rinaldi. Alle rechten voorbehouden. Niet kopiëren, hergebruiken of verspreiden zonder mijn toestemming. Zie LICENSE.
 // matrix.c - rode vallende tekens over je hele terminal
 //
 // De truc: speciale "escape-codes" die de terminal besturen.
