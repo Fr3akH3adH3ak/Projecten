@@ -504,3 +504,6 @@ body { background: transparent; position: relative; z-index: 0; isolation: isola
 .matrix-achtergrond { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
 .wrap h1, .wrap h2, .wrap > p, .wrap .prompt { text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg); }
 @media print { .matrix-achtergrond { display: none; } }
+
+/* Openingszin op de startpagina */
+.intro strong { display: block; color: var(--tekst); font-size: 1.15em; margin-bottom: 4px; }
