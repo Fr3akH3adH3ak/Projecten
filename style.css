@@ -515,3 +515,5 @@ body { background: transparent; position: relative; z-index: 0; isolation: isola
 .meta .status.klaar { color: var(--groen); border-color: rgba(57,255,20,.45); }
 .meta .status.bezig { color: #ffe14a; border-color: rgba(255,225,74,.45); }
 .meta .status.ontwerp { color: #ff9a1f; border-color: rgba(255,154,31,.45); }
+.meta .zelf { color: var(--tekst); border-color: var(--groen); }
+.meta .zelf::before { content: '✓ '; color: var(--groen); }
