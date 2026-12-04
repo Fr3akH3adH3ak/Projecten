@@ -2,14 +2,14 @@
 
 **Live: [freakyshits.org](https://freakyshits.org)**
 
-> [!WARNING]
-> © 2026 Silvano Rinaldi. Alle rechten voorbehouden. Bekijken en uitproberen mag, maar
-> **niet kopiëren, hergebruiken of verspreiden** zonder mijn schriftelijke toestemming.
-> Zie [LICENSE](LICENSE). Toestemming vragen kan via [freakyshits.org](https://freakyshits.org).
+Ik ben Silvano Rinaldi en bouw praktisch aan mijn vaardigheden in Linux, Python,
+C, PHP en cyberbeveiliging. Hier deel ik onder andere een hackerspel in de browser,
+het ontwerp van een eigen ESP32-multitool en oude apparaten die ik ombouwde tot
+werkende Kali- en Linux-machines.
 
-Sinds mei 2026 bouw ik zelfstandig: van Linux en Python tot PHP, C en
-elektronica, met ethische cybersecurity als doel. Hier staat wat ik gebouwd heb. Ik oefen alleen op mijn eigen apparaten, en alles in mijn
-spellen is verzonnen.
+Bij elk project staat welk probleem ik oploste, hoe ik het aanpakte en wat ik
+ervan leerde. Ik test alleen op mijn eigen apparaten, en alles in mijn spellen
+is verzonnen.
 
 ![De voorpagina van freakyshits.org](screenshots/voorpagina.png)
 
@@ -33,18 +33,48 @@ Gemaakt met HTML, CSS, JavaScript en Bootstrap 5. Typ `help` om te beginnen en
 
 ![Het spel System Access Simulator](screenshots/system-access-simulator.png)
 
+- **Probleem:** tekst die een speler intypt, toonde ik eerst met `innerHTML`. Zo
+  kan iemand eigen code in de pagina laten draaien (XSS).
+- **Aanpak:** invoer toon ik nu met `textContent`, zodat het altijd gewone tekst blijft.
+- **Geleerd:** tekst van een gebruiker vertrouw je nooit, en een spel test je door
+  elk level zelf te spelen.
+
 Zelf openen: download `system-access-simulator/index.html` en dubbelklik erop.
+
+## Linux op een oude tablet
+
+- **Probleem:** na "Starting kernel" bleef het scherm zwart, en zonder beeld kon ik
+  niet zien wat er misging.
+- **Aanpak:** ik liet de tablet herstarten als teken en een logbestand op de
+  SD-kaart schrijven. Zo vond ik dat de klok-regelaar van de A33-chip ontbrak, en
+  bouwde ik zelf Linux 6.12 met alles voor deze tablet erin.
+- **Geleerd:** zoeken zonder scherm, en eerst testen via USB voordat ik iets op de
+  kaart schrijf.
+
+## Kali op een oude laptop
+
+![De Kali-pagina](screenshots/kali.png)
+
+- **Probleem:** het inlogscherm sprong steeds terug, en SSH stond open voor het
+  hele netwerk.
+- **Aanpak:** in `~/.xsession-errors` vond ik de oorzaak (de Wayland-versie van Xfce),
+  die heb ik weggehaald. Met `ss -tulpn` zag ik de open poort; SSH staat nu uit en
+  een firewall houdt in- en uitgaand verkeer tegen.
+- **Geleerd:** een logbestand lezen in plaats van gokken, en wat uit staat, kan niet
+  worden aangevallen.
 
 ## Mijn hackerkamer
 
 ![Mijn hackerkamer bij nacht](screenshots/hackerkamer.png)
 
-## Kali op een oude laptop
+Een bewegende kamer bij nacht, helemaal getekend in canvas met JavaScript.
 
-Het verhaal van een laptop met een kapot scherm: wat er misging (wifi op 5 GHz,
-een bureaublad dat steeds terugsprong) en hoe ik het oploste.
+## ESP32-multitool (ontwerp)
 
-![De Kali-pagina](screenshots/kali.png)
+- **Probleem:** in mijn eerste schets deelden twee onderdelen één pin, en de
+  SD-kaart zat op een pin die het opstarten van de ESP32 blokkeert.
+- **Aanpak:** voor ik soldeer, loop ik het schema na. Nu heeft elke pin één taak.
+- **Geleerd:** opstartpinnen vermijden, en weerstanden uitrekenen met de wet van Ohm.
 
 ## Matrix-regen in C
 
@@ -54,6 +84,11 @@ gcc -Wall -Wextra matrix_v2.c -o matrix_v2
 ```
 
 Stoppen met Ctrl+C.
+
+- **Aanpak:** speciale escape-codes besturen de terminal, en het geheugen regel ik
+  zelf met `malloc` en `free`.
+- **Geleerd:** hoe gcc C compileert, en dat geheugenfouten in C een bekende bron van
+  lekken zijn.
 
 ## Contact
 
