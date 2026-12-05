@@ -7,7 +7,7 @@
     <title>Kali op een oude laptop · freakyshits.org</title>
     <meta
       name="description"
-      content="Een laptop met een kapot scherm, blind geïnstalleerd en nu een Kali-machine aan de tv. Nagelopen, SSH dicht, een firewall voor in- en uitgaand verkeer en een back-up."
+      content="Een laptop met een kapot scherm, blind geïnstalleerd en nu een Kali-machine aan de tv. Opnieuw en sterker gezet via de SD-kaartlezer, nagelopen, geen open poorten en een firewall voor in- en uitgaand verkeer."
     />
     <link rel="stylesheet" href="../style.css" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -17,7 +17,7 @@
     <meta property="og:locale" content="nl_NL" />
     <meta property="og:site_name" content="freakyshits.org" />
     <meta property="og:title" content="Kali op een oude laptop" />
-    <meta property="og:description" content="Kapot scherm, blind geïnstalleerd, nu aan de tv. Nagelopen, SSH dicht, firewall aan en een back-up." />
+    <meta property="og:description" content="Kapot scherm, blind geïnstalleerd, nu aan de tv. Opnieuw en sterker gezet, nagelopen, geen open poorten en firewall aan." />
     <meta property="og:url" content="https://freakyshits.org/kali/" />
     <meta property="og:image" content="https://freakyshits.org/kali/og.png" />
     <meta property="og:image:width" content="1200" />
@@ -43,7 +43,7 @@
         is, hangt de laptop met HDMI aan de tv.
       </p>
 
-      <h2>Hoe ik het deed</h2>
+      <h2>Hoe ik het deed: de eerste keer</h2>
       <ol class="stappen">
         <li>
           <strong>Eerst Alpine.</strong> Alpine installeerde goed, maar internet lukte niet. De wifi
@@ -101,12 +101,78 @@
         </li>
       </ol>
 
+      <h2>Opnieuw, en sterker (4 en 5 december)</h2>
+      <p>
+        Ik wil alleen wat ik echt gebruik. Daarom zette ik Kali er helemaal opnieuw op, met een
+        schone lei. Er stond expres nog niets belangrijks op, dus een back-up was niet nodig. Mijn
+        Windows-laptop vertrouw ik niet, dus alles deed ik op de Kali-laptop zelf.
+      </p>
+      <ol class="stappen">
+        <li>
+          <strong>Eerst controleren.</strong> Zoals altijd keek ik eerst of er niemand binnen was
+          geweest, met <code>last</code> en <code>sudo lastb</code>. De root-inlogs kwamen van de
+          root-terminal die ik zelf had geopend.
+        </li>
+        <li>
+          <strong>Downloaden zonder browser.</strong> De nieuwe Kali 2026.3 haalde ik met
+          <code>wget</code> rechtstreeks bij Kali op, via https, met internet via de USB-kabel van
+          mijn iPhone. Daarna dubbel gecontroleerd, zonder internet: met <code>gpgv</code> de
+          handtekening (de lijst met codes is echt van Kali) en met <code>sha256sum -c</code> het
+          bestand zelf (het klopt tot op de laatste bit).
+        </li>
+        <li>
+          <strong>Opstarten vanuit GRUB.</strong> Het opstartmenu van de laptop zie ik niet, want het
+          staat op het kapotte scherm. GRUB, het menu van mijn oude Kali, verscheen wel op de tv. Daar
+          liet ik GRUB zelf de installer starten: met <code>linux</code> de kernel, met
+          <code>initrd</code> de startomgeving en met <code>boot</code> het startsein.
+        </li>
+        <li>
+          <strong>De USB kon niet schrijven.</strong> Drie sticks vielen weg zodra er echt geschreven
+          werd. In <code>dmesg</code> las ik waarom: <code>error -71</code> en
+          <code>device offline</code>. Lezen ging wel, schrijven niet. De fout zit in de USB van
+          deze oude laptop. Een kapotte stick heb ik niet gebruikt: anders was mijn schijf gewist en
+          had ik halverwege geen werkende laptop meer gehad.
+        </li>
+        <li>
+          <strong>Een andere ingang: de SD-kaart.</strong> Met <code>lspci</code> vond ik een
+          SD-kaartlezer die op het moederbord zit, niet via USB. Van de kaart maakte ik eerst een
+          kopie met <code>dd</code>, met het schuifje op LOCK. Toen de laptop midden in de kopie
+          uitviel, ging ik verder waar ik gebleven was, met <code>skip</code>, <code>seek</code> en
+          <code>conv=notrunc</code>. Daarna zette ik Kali op de kaart, na <code>lsblk</code> om de
+          goede schijf te kiezen.
+        </li>
+        <li>
+          <strong>Mijn eigen Kali draait.</strong> Op 5 december stond de nieuwe Kali. Het is niet
+          mijn eerste keer, maar deze keer staat hij sterker, en daar ging het mij om.
+        </li>
+        <li>
+          <strong>De klok liep achter.</strong> <code>apt update</code> gaf een rode fout met
+          "Not live until": volgens mijn laptop kwam de handtekening uit de toekomst. Ik zette de
+          tijd met de hand met <code>sudo date -s</code>, werkte alles bij en zette
+          <code>chrony</code> erop, zodat de klok voortaan zelf goed blijft. Kali zet zo'n dienst
+          standaard uit, dus die zette ik aan met <code>systemctl enable --now</code>.
+        </li>
+        <li>
+          <strong>Een verkeerde firewall-regel.</strong> Chrony kreeg geen antwoord. In
+          <code>ufw status verbose</code> zag ik waarom: de regel voor de tijd stond op
+          <code>123/tcp</code>, maar de tijd gaat via UDP. De foute regels heb ik op nummer
+          weggehaald, de hoogste eerst.
+        </li>
+        <li>
+          <strong>De check is rond.</strong> Alles bijgewerkt, alleen ik ingelogd en alleen lokaal,
+          nergens SSH, en geen enkele TCP-poort open. Met <code>journalctl</code> zag ik dat alleen
+          ik de firewall heb aangepast. Binnenkomend staat alles dicht; naar buiten mag alleen wat
+          nodig is.
+        </li>
+      </ol>
+
       <h2>Zelf opgelost en met uitleg gevolgd</h2>
       <p class="zacht">Zo werk ik: zoeken, lezen, schrijven, corrigeren en nakijken. Pas daarna laat ik het zien.</p>
       <h3>Zelf opgelost</h3>
       <ul class="leer">
           <li><strong>Blind opstarten.</strong> Het opstartmenu staat op het kapotte scherm. Ik leerde de toetsen uit mijn hoofd: Esc, pijltje omlaag, Enter.</li>
           <li><strong>Open SSH-poort.</strong> Met <code>ss -tulpn</code> zag ik dat SSH open stond voor het hele netwerk. Ik gebruik het niet meer, dus zette ik het uit.</li>
+          <li><strong>De SD-kaart als ingang.</strong> Toen de USB niet kon schrijven, kwam ik zelf op het idee om de SD-kaart van mijn tablet te gebruiken, via de kaartlezer op het moederbord.</li>
       </ul>
       <h3>Met uitleg gevolgd</h3>
       <ul class="leer">
@@ -154,22 +220,44 @@
           Een programma hangt aan de terminal waarin ik het start: Ctrl + C stopt het ook.
           <code>nohup</code> en <code>&amp;</code> maken het los.
         </li>
+        <li>
+          Een download controleer ik dubbel, met de handtekening en de SHA256-code, op een computer
+          die ik vertrouw.
+        </li>
+        <li>
+          Lezen en schrijven zijn verschillend: een poort kan wel lezen en toch niet schrijven.
+          <code>dmesg</code> vertelt wat de hardware doet.
+        </li>
+        <li>
+          Een veel te hoog tempo bij <code>dd</code> is verdacht: dan schrijft hij naar het
+          werkgeheugen en niet naar de stick. Met <code>ls -l</code> zie ik of een schijf echt een
+          schijf is (<code>b</code>) of een gewoon bestand (<code>-</code>).
+        </li>
+        <li>
+          GRUB kan zelf een kernel laden met <code>linux</code>, <code>initrd</code> en
+          <code>boot</code>. Zo omzeil ik een opstartmenu dat ik niet kan zien.
+        </li>
+        <li>De tijd gaat via UDP. Een firewall-regel voor <code>tcp</code> doet dan niks.</li>
+        <li>Lees een foutmelding tot het eind. Een foutmelding is informatie.</li>
+        <li>Sterker is belangrijker dan sneller. Eerst verdedigen, dan verder.</li>
       </ul>
 
       <h2>Hoe ver ik ben</h2>
       <div class="blok">
         <p>
-          <strong>Kali werkt, met het bureaublad op de tv, en is dichtgezet.</strong> Ik werk aan de
-          laptop zelf met een los toetsenbord; mijn iPhone is alleen nog de hotspot voor internet.
-          Alles is bijgewerkt, SSH staat uit, de firewall staat aan en er is een back-up.
+          <strong>Mijn nieuwe Kali draait sinds 5 december en de check is rond.</strong> Ik werk aan
+          de laptop zelf, op de tv, met een los toetsenbord; mijn iPhone is alleen de hotspot voor
+          internet. Alles is bijgewerkt, de klok blijft goed met chrony, er staat geen enkele poort
+          open en de firewall houdt binnenkomend verkeer tegen.
         </p>
         <p>
-          Begonnen met oefenen: level 0 van OverTheWire Bandit is gehaald. Bandit speel ik als gewone
+          Nog te doen: een nieuwe back-up. Er staat nog weinig van mij op deze verse installatie,
+          dus die doe ik rustig een andere keer.
+        </p>
+        <p>
+          Op de vorige Kali haalde ik al level 0 van OverTheWire Bandit. Bandit speel ik als gewone
           gebruiker, niet als root, en de firewall laat alleen de SSH-poort van Bandit extra naar
           buiten. Daarna volgt TryHackMe.
-        </p>
-        <p>
-          Claude Desktop staat erop, maar opent nog niet. Volgende stap: de foutmelding lezen.
         </p>
       </div>
 

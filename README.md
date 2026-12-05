@@ -20,8 +20,8 @@ is verzonnen.
 | Mijn portfolio | Wie ik ben, wat ik kan en hoe ik werk, ook als PDF van 2 A4 | [lees](https://freakyshits.org/portfolio/) |
 | Mijn commando's | De Linux- en Git-commando's die ik elke dag gebruik, om te kopiëren | [bekijk](https://freakyshits.org/commandos/) |
 | System Access Simulator | Een hackerspel in de browser: drie levels, geluid, highscores, een wachtwoordtest en Matrix-regen | [speel](https://freakyshits.org/system-access-simulator/) · [code](system-access-simulator/) |
-| Linux op een oude tablet | Een oude Android-tablet die zelf in Alpine Linux start, met mijn eigen U-Boot en kernel | [lees](https://freakyshits.org/tablet/) |
-| Kali op een oude laptop | Een laptop met een kapot scherm als Kali-machine aan de tv: nagelopen, dichtgezet en met een back-up | [lees](https://freakyshits.org/kali/) |
+| Linux op een oude tablet | Een oude Android-tablet die zelf in Alpine Linux startte, met mijn eigen U-Boot en kernel; ligt even stil | [lees](https://freakyshits.org/tablet/) |
+| Kali op een oude laptop | Een laptop met een kapot scherm als Kali-machine aan de tv: opnieuw en sterker gezet, nagelopen en dichtgezet | [lees](https://freakyshits.org/kali/) |
 | Mijn hackerkamer | Een bewegende kamer bij nacht in canvas, met een terminal en Matrix-regen | [bekijk](https://freakyshits.org/hackerkamer/) |
 | ESP32-multitool | Een zelf ontworpen handapparaat met scherm, IR, twee radio's, SD-kaart en accu | [lees](https://freakyshits.org/esp32-multitool/) |
 | Matrix-regen in C | Vallende tekens over je hele terminal, met kleur- en snelheidskeuze | [code](matrix-in-c/) |
@@ -62,6 +62,10 @@ Zelf openen: download `system-access-simulator/index.html` en dubbelklik erop.
   een firewall houdt in- en uitgaand verkeer tegen.
 - **Geleerd:** een logbestand lezen in plaats van gokken, en wat uit staat, kan niet
   worden aangevallen.
+- **Opnieuw (5 december):** de USB van de laptop kon niet schrijven (`dmesg`: `error -71`).
+  Via de SD-kaartlezer op het moederbord zette ik een schone Kali 2026.3 neer, eerst
+  dubbel gecontroleerd met `gpgv` en `sha256sum`. Een achterlopende klok en een foute
+  firewall-regel (`123/tcp` in plaats van `udp`) opgespoord en opgelost.
 
 ## Mijn hackerkamer
 
